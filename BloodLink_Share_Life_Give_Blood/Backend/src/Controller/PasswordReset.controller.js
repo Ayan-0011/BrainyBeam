@@ -4,7 +4,6 @@ const PasswordResetModel = require('../Model/PasswordReset.model');
 const sendEmail = require('../utils/sendEmil');
 const UserModel = require('../Model/User.model');
 
-//send otp 
 
 const forgotPassword = async (req, res) => {
     try {
@@ -45,7 +44,6 @@ const forgotPassword = async (req, res) => {
 
 const resetPassword = async (req, res) => {
     try {
-
         const { email, otp, newPassword } = req.body
 
         if (!email || !otp || !newPassword) {
