@@ -4,6 +4,7 @@ const patientRequestRouter = require('./Router/patientRequest.route');
 const bloodStockRouter = require('./Router/bloodStock.route'); 
 const donationschedule = require('./Router/DonationSchedule.route');
 const passwordReset = require('./Router/PasswordReset.route');
+const adminRequest = require('./Router/adminRequest.route');
 const cookieParse = require('cookie-parser');
 
 
@@ -22,6 +23,7 @@ app.get("/", (req, res) => {
 app.use("/api/auth", authRuter,passwordReset );
 app.use("/api/patient/requests", patientRequestRouter);
 app.use("/api/admin/blood-stock", bloodStockRouter); 
-app.use('/api/donor/schedules', donationschedule );          
+app.use('/api/donor/schedules', donationschedule );  
+app.use('/api/admin', adminRequest);        
 
 module.exports = app;
