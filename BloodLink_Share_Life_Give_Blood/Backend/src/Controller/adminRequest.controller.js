@@ -37,8 +37,13 @@ const getsinglePatientRequest = async (req, res) => {
 //get all Donation Request
 const getAllDonationRequest = async (req, res) => {
     try {
+
         const donationRequest = await DonationSchedule.find().populate("donor", "name email");
-        res.status(200).json({ count:donationRequest.length, donationRequest })
+        res.status(200).json({
+            count: donationRequest.length,
+            donationRequest
+        })
+
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
@@ -47,6 +52,7 @@ const getAllDonationRequest = async (req, res) => {
 //get single Donation request
 const getsingleDonationRequest = async (req, res) => {
     try {
+    
         const { id } = req.params;
         const donationRequest = await DonationSchedule.findById(id).populate("donor", "name email");
 
@@ -55,8 +61,8 @@ const getsingleDonationRequest = async (req, res) => {
                 message: "Invalid Donor Id"
             })
         }
-
         res.status(200).json({ donationRequest })
+        
     } catch (error) {
         res.status(500).json({ message: error.message })
     }
