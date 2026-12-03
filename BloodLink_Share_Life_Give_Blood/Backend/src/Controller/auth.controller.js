@@ -135,7 +135,7 @@ const logout = (req, res) => {
 
 
 
-// Apna profile update karo (sirf name aur email)
+// profile update karo (sirf name aur email)
 const updateProfile = async (req, res) => {
     try {
         const { name, email } = req.body;
@@ -164,7 +164,6 @@ const updateProfile = async (req, res) => {
 
             const newEmail = email.trim();
 
-            // Ye email kisi doosre user ke paas to nahi hai
             const existing = await UserModel.findOne({ email: newEmail, _id: { $ne: user._id } });
             if (existing) {
                 return res.status(400).json({ message: "Email already in use" });
