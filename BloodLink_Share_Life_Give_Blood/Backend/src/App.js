@@ -22,7 +22,7 @@ app.get("/", (req, res) => {
 
 app.use("/api/auth", authRuter,passwordReset );
 app.use("/api/patient/requests", patientRequestRouter);
-app.use("/api/admin/blood-stock", bloodStockRouter); 
+app.use("/api/blood-stock", bloodStockRouter); 
 app.use('/api/donor/schedules', donationschedule );  
 app.use('/api/admin', adminRequest);        
 
