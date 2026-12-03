@@ -20,4 +20,6 @@ Router.get('/me', protect, (req, res) => {
     res.status(200).json({ user: req.user });
 });
 
+Router.put('/profile-update', protect, authcontroller.updateProfile)
+
 module.exports = Router;

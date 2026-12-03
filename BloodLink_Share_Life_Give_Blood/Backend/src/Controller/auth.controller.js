@@ -133,4 +133,66 @@ const logout = (req, res) => {
     return res.status(200).json({ message: "Logged out successfully" });
 };
 
-module.exports = { registerUser, registerPatient, registerDonor, login, adminLogin, logout };
+
+
+// Apna profile update karo (sirf name aur email)
+const updateProfile = async (req, res) => {
+    try {
+        const { name, email } = req.body;
+
+        if (name === undefined && email === undefined) {
+            return res.status(400).json({ message: "Send name or email to update" });
+        }
+
+        const user = await UserModel.findById(req.user._id);
+
+        if (!user) {
+            return res.status(404).json({ message: "User not found" });
+        }
+
+        if (name !== undefined) {
+            if (typeof name !== "string" || !name.trim()) {
+                return res.status(400).json({ message: "Name cannot be empty" });
+            }
+            user.name = name.trim();
+        }
+
+        if (email !== undefined) {
+            if (typeof email !== "string" || !/^\S+@\S+\.\S+$/.test(email.trim())) {
+                return res.status(400).json({ message: "Enter a valid email" });
+            }
+
+            const newEmail = email.trim();
+
+            // Ye email kisi doosre user ke paas to nahi hai
+            const existing = await UserModel.findOne({ email: newEmail, _id: { $ne: user._id } });
+            if (existing) {
+                return res.status(400).json({ message: "Email already in use" });
+            }
+
+            user.email = newEmail;
+        }
+
+        await user.save();
+
+        return res.status(200).json({
+            message: "Profile updated successfully",
+            user: {
+                id: user._id,
+                name: user.name,
+                email: user.email,
+                role: user.role
+            }
+        });
+    } catch (error) {
+        if (error.code === 11000) {
+            return res.status(400).json({ message: "Email already in use" });
+        }
+        console.error(error);
+        return res.status(500).json({ message: "Server error" });
+    }
+};
+
+
+
+module.exports = { registerUser, registerPatient, registerDonor, login, adminLogin, logout, updateProfile };
