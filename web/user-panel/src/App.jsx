@@ -2,8 +2,8 @@ import React from 'react'
 
 const App = () => {
   return (
-    <div>
-      hello
+    <div className='w-full bg-red-500 text-center text-xl text-white'>
+      this is user panel
     </div>
   )
 }
