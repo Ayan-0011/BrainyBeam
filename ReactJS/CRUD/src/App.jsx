@@ -16,6 +16,7 @@ import UserLayout from "./layout/UserLayout";
 import Login from "./pages/Login";
 import AdminDashboard from "./pages/AdminDashboard";
 import UserDashboard from "./pages/UserDashboard";
+import ManageUsers from "./pages/ManageUsers";
 
 const AppRoutes = () => {
   const { user, loading } = useAuth();
@@ -39,6 +40,7 @@ const AppRoutes = () => {
       <Route element={<ProtectedRoute allowedRoles={["admin"]} />}>
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<AdminDashboard />} />
+          <Route path="users" element={<ManageUsers />} />
         </Route>
       </Route>
 

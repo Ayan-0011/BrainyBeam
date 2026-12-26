@@ -23,6 +23,15 @@
       "password": "rahul123",
       "role": "user",
       "phone": "9876543212"
+    },
+    {
+      "name": "demo",
+      "email": "demo@gmail.com",
+      "password": "1234",
+      "phone": "0123456789",
+      "role": "user",
+      "id": "QubeYAG3k8E"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
